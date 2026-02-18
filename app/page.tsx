@@ -7,7 +7,6 @@ import CustomerIntelligenceDatabase from '@/components/charts/CustomerIntelligen
 import { ChartGroupSelector } from '@/components/filters/ChartGroupSelector'
 import { Footer } from '@/components/Footer'
 import Image from 'next/image'
-import { User } from 'lucide-react'
 
 export default function DashboardPage() {
   const { setData, setLoading, setError, data, isLoading, error, dashboardName } = useDashboardStore()
@@ -145,7 +144,7 @@ export default function DashboardPage() {
                 Coherent Dashboard
               </h1>
               <h2 className="text-sm text-black">
-                {dashboardName || 'Global Herbal Extract Market'}
+                {dashboardName || 'U.S Cold Storage Automation Market'}
               </h2>
             </div>
           </div>
@@ -166,19 +165,6 @@ export default function DashboardPage() {
           {/* Main Content */}
           <main className="col-span-12 lg:col-span-10">
             <div className="bg-white rounded-lg shadow">
-              {/* Tab Navigation */}
-              <div className="border-b border-gray-200">
-                <div className="flex items-center">
-                  <nav className="flex items-center -mb-px">
-                    {/* Customer Intelligence Tab */}
-                    <button className="px-4 py-3 text-sm font-medium border-b-2 border-blue-500 text-blue-600 flex items-center gap-2 ml-4">
-                      <User className="h-4 w-4" />
-                      Customer Intelligence
-                    </button>
-                  </nav>
-                </div>
-              </div>
-
               {/* Content */}
               <div className="p-6">
                 <CustomerIntelligenceDatabase />

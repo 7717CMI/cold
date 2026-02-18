@@ -1,178 +1,123 @@
 'use client'
 
 import { useState } from 'react'
-import { ChevronDown, ChevronUp } from 'lucide-react'
 
-interface RegionSectionProps {
-  title: string
-  isOpen: boolean
-  onToggle: () => void
-  children: React.ReactNode
-}
-
-function RegionSection({ title, isOpen, onToggle, children }: RegionSectionProps) {
-  return (
-    <div className="border border-gray-200 rounded-lg mb-4">
-      <button
-        onClick={onToggle}
-        className="w-full flex items-center justify-between px-6 py-4 bg-white hover:bg-gray-50 rounded-lg transition-colors"
-      >
-        <span className="text-lg font-semibold text-black">{title}</span>
-        {isOpen ? (
-          <ChevronUp className="h-5 w-5 text-gray-500" />
-        ) : (
-          <ChevronDown className="h-5 w-5 text-gray-500" />
-        )}
-      </button>
-      {isOpen && (
-        <div className="pb-4 bg-white rounded-b-lg">
-          {children}
-        </div>
-      )}
-    </div>
-  )
-}
-
-const REGIONS = [
-  'North America',
-  'Europe',
-  'Asia Pacific',
-  'Latin America',
-  'Middle East & Africa',
-] as const
+type PropositionTab = 1 | 2 | 3
 
 export default function CustomerIntelligenceDatabase() {
-  const [openRegion, setOpenRegion] = useState<number | null>(0)
+  const [activeTab, setActiveTab] = useState<PropositionTab>(1)
 
-  const toggleRegion = (index: number) => {
-    setOpenRegion(openRegion === index ? null : index)
-  }
+  const sampleRows = Array.from({ length: 11 }, (_, i) => i + 1)
 
-  const sampleRows = Array.from({ length: 25 }, (_, i) => i + 1)
-
-  const renderRegionTable = () => (
+  // ─── Proposition 1 Table ───
+  const renderProposition1Table = () => (
     <div className="overflow-x-auto">
-      <table className="w-full border-collapse text-[11px]" style={{ minWidth: '1800px' }}>
+      <table className="w-full border-collapse text-[11px]" style={{ minWidth: '1600px' }}>
         <thead>
-          {/* Group Header Row */}
+          {/* Top-level group headers */}
           <tr>
-            {/* Sr. No. */}
-            <th className="bg-[#FFC000] border border-gray-400 px-2 py-2 text-center font-bold text-black whitespace-nowrap" rowSpan={2}>
-              Sr. No.
+            <th
+              colSpan={8}
+              className="border border-gray-400 px-2 py-3 text-center font-bold text-black"
+              style={{ backgroundColor: '#FDDCB5' }}
+            >
+              Company &amp; Facility Identification
             </th>
-            {/* Company Name */}
-            <th className="bg-[#FFFFCC] border border-gray-400 px-2 py-2 text-center font-bold text-black whitespace-nowrap" rowSpan={2}>
-              Company<br />Name
-            </th>
-            {/* Company Identification Details (remaining 4) */}
-            <th colSpan={4} className="bg-[#FFFFCC] border border-gray-400 px-2 py-2 text-center font-bold text-black">
-              Company Identification Details
-            </th>
-            {/* Business Type & Industry Alignment */}
-            <th colSpan={2} className="bg-[#C6EFCE] border border-gray-400 px-2 py-2 text-center font-bold text-black">
-              Business Type & Industry Alignment
-            </th>
-            {/* Product & Ingredient Interest */}
-            <th colSpan={4} className="bg-[#F4B084] border border-gray-400 px-2 py-2 text-center font-bold text-black">
-              Product & Ingredient Interest
-            </th>
-            {/* Procurement & Buying Behavior */}
-            <th colSpan={3} className="bg-[#BDD7EE] border border-gray-400 px-2 py-2 text-center font-bold text-black">
-              Procurement & Buying Behavior
-            </th>
-            {/* Required Certifications */}
-            <th className="bg-[#D9E2F3] border border-gray-400 px-2 py-2 text-center font-bold text-black" rowSpan={2}>
-              Required<br />Certifications<br />(GMP, ISO,<br />HACCP etc.)
-            </th>
-            {/* Key Decision Maker */}
-            <th colSpan={3} className="bg-[#C6EFCE] border border-gray-400 px-2 py-2 text-center font-bold text-black">
-              Key Decision Maker<br />(Procurement/QA/R&D)
-            </th>
-            {/* Qualification Notes */}
-            <th className="bg-[#FFF2CC] border border-gray-400 px-2 py-2 text-center font-bold text-black" rowSpan={2}>
-              Qualification<br />Notes<br />(Bioactive<br />Required /<br />Specs +<br />Pricing &<br />Compliance<br />Fit)
+            <th
+              colSpan={5}
+              className="border border-gray-400 px-2 py-3 text-center font-bold text-black"
+              style={{ backgroundColor: '#B8D4E8' }}
+            >
+              Decision-Maker Contact Details
             </th>
           </tr>
-          {/* Sub-Header Row */}
+          {/* Second-level sub-group headers */}
           <tr>
-            {/* Company Identification Details sub-headers (4 remaining after Company Name) */}
-            <th className="bg-[#FFFFCC] border border-gray-400 px-2 py-1 text-left font-normal text-black whitespace-nowrap">
+            <th
+              colSpan={4}
+              className="border border-gray-400 px-2 py-2 text-center font-semibold text-black"
+              style={{ backgroundColor: '#FDE9D0' }}
+            >
+              Corporate Details
+            </th>
+            <th
+              colSpan={4}
+              className="border border-gray-400 px-2 py-2 text-center font-semibold text-black"
+              style={{ backgroundColor: '#FDE9D0' }}
+            >
+              Facility-Level Details
+            </th>
+            <th
+              colSpan={5}
+              className="border border-gray-400 px-2 py-2 text-center font-semibold text-black"
+              style={{ backgroundColor: '#D0E4F0' }}
+            >
+              &nbsp;
+            </th>
+          </tr>
+          {/* Column headers */}
+          <tr>
+            {/* Corporate Details columns */}
+            <th className="border border-gray-400 px-2 py-2 text-center font-bold text-black whitespace-normal" style={{ backgroundColor: '#FFF3E0', minWidth: '120px' }}>
+              Company Name<br />(Parent Company)
+            </th>
+            <th className="border border-gray-400 px-2 py-2 text-center font-bold text-black whitespace-normal" style={{ backgroundColor: '#FFF3E0', minWidth: '90px' }}>
+              Year of<br />Establishment
+            </th>
+            <th className="border border-gray-400 px-2 py-2 text-center font-bold text-black whitespace-normal" style={{ backgroundColor: '#FFF3E0', minWidth: '100px' }}>
               Headquarters
             </th>
-            <th className="bg-[#FFFFCC] border border-gray-400 px-2 py-1 text-left font-normal text-black whitespace-nowrap">
-              Established<br />Year
+            <th className="border border-gray-400 px-2 py-2 text-center font-bold text-black whitespace-normal" style={{ backgroundColor: '#FFF3E0', minWidth: '120px' }}>
+              Ownership Type<br />(Private / Public /<br />PE-backed /<br />Subsidiary)
             </th>
-            <th className="bg-[#FFFFCC] border border-gray-400 px-2 py-1 text-left font-normal text-black whitespace-nowrap">
-              Website
+            {/* Facility-Level Details columns */}
+            <th className="border border-gray-400 px-2 py-2 text-center font-bold text-black whitespace-normal" style={{ backgroundColor: '#FFF3E0', minWidth: '100px' }}>
+              Facility<br />Location<br />(City, State)
             </th>
-            <th className="bg-[#FFFFCC] border border-gray-400 px-2 py-1 text-left font-normal text-black whitespace-nowrap">
-              Regions/<br />Countries<br />Operating
+            <th className="border border-gray-400 px-2 py-2 text-center font-bold text-black whitespace-normal" style={{ backgroundColor: '#FFF3E0', minWidth: '100px' }}>
+              No. of U.S.<br />Cold Storage<br />Sites
             </th>
-            {/* Business Type sub-headers */}
-            <th className="bg-[#C6EFCE] border border-gray-400 px-2 py-1 text-left font-normal text-black whitespace-nowrap">
-              Primary Industry<br />(Nutraceuticals,<br />Dietary Supplements,<br />Herbal Medicine etc.)
+            <th className="border border-gray-400 px-2 py-2 text-center font-bold text-black whitespace-normal" style={{ backgroundColor: '#FFF3E0', minWidth: '120px' }}>
+              Facility Type<br />(3PL / Food DC /<br />Frozen / Pharma /<br />Grocery)
             </th>
-            <th className="bg-[#C6EFCE] border border-gray-400 px-2 py-1 text-left font-normal text-black whitespace-nowrap">
-              Business Model<br />(Manufacturer,<br />Private Labeler,<br />Distributor / Trader,<br />Contract Manufacturer)
+            <th className="border border-gray-400 px-2 py-2 text-center font-bold text-black whitespace-normal" style={{ backgroundColor: '#FFF3E0', minWidth: '140px' }}>
+              Temperature<br />Type<br />(Refrigerated<br />(0–10°C), Freezer<br />(-18°C and below)<br />Multi-<br />temperature)
             </th>
-            {/* Product & Ingredient Interest sub-headers */}
-            <th className="bg-[#F4B084] border border-gray-400 px-2 py-1 text-left font-normal text-black whitespace-nowrap">
-              Key End-Use<br />Applications<br />(Capsules/Tablets,<br />Powders, Beverages,<br />Cosmetics etc.)
+            {/* Decision-Maker Contact Details columns */}
+            <th className="border border-gray-400 px-2 py-2 text-center font-bold text-black whitespace-normal" style={{ backgroundColor: '#D0E4F0', minWidth: '100px' }}>
+              Name
             </th>
-            <th className="bg-[#F4B084] border border-gray-400 px-2 py-1 text-left font-normal text-black whitespace-nowrap">
-              Type of Herbal<br />Extracts Required<br />(Standardized Extracts,<br />Spray-Dried Extracts etc.)
+            <th className="border border-gray-400 px-2 py-2 text-center font-bold text-black whitespace-normal" style={{ backgroundColor: '#D0E4F0', minWidth: '100px' }}>
+              Designation
             </th>
-            <th className="bg-[#F4B084] border border-gray-400 px-2 py-1 text-left font-normal text-black whitespace-nowrap">
-              Bioactive Focus<br />(Curcuminoids,<br />Polyphenols,<br />Flavonoids,<br />Saponins etc.)
+            <th className="border border-gray-400 px-2 py-2 text-center font-bold text-black whitespace-normal" style={{ backgroundColor: '#D0E4F0', minWidth: '100px' }}>
+              Email
             </th>
-            <th className="bg-[#F4B084] border border-gray-400 px-2 py-1 text-left font-normal text-black whitespace-nowrap">
-              Botanicals (e.g.,<br />Turmeric, Ashwagandha,<br />Moringa, Ginger,<br />Amla, Tulsi,<br />Boswellia etc.)
+            <th className="border border-gray-400 px-2 py-2 text-center font-bold text-black whitespace-normal" style={{ backgroundColor: '#D0E4F0', minWidth: '100px' }}>
+              Phone /<br />Mobile
             </th>
-            {/* Procurement & Buying Behavior sub-headers */}
-            <th className="bg-[#BDD7EE] border border-gray-400 px-2 py-1 text-left font-normal text-black whitespace-nowrap">
-              Annual Purchase<br />Volume (MT / Kg)
-            </th>
-            <th className="bg-[#BDD7EE] border border-gray-400 px-2 py-1 text-left font-normal text-black whitespace-nowrap">
-              Price Sensitivity<br />(Low / Medium / High)
-            </th>
-            <th className="bg-[#BDD7EE] border border-gray-400 px-2 py-1 text-left font-normal text-black whitespace-nowrap">
-              Current Supplier<br />Geography
-            </th>
-            {/* Key Decision Maker sub-headers */}
-            <th className="bg-[#C6EFCE] border border-gray-400 px-2 py-1 text-left font-normal text-black whitespace-nowrap">
-              Name &<br />Designation
-            </th>
-            <th className="bg-[#C6EFCE] border border-gray-400 px-2 py-1 text-left font-normal text-black whitespace-nowrap">
-              Contact<br />Number
-            </th>
-            <th className="bg-[#C6EFCE] border border-gray-400 px-2 py-1 text-left font-normal text-black whitespace-nowrap">
-              Email ID
+            <th className="border border-gray-400 px-2 py-2 text-center font-bold text-black whitespace-normal" style={{ backgroundColor: '#D0E4F0', minWidth: '100px' }}>
+              LinkedIn<br />Address
             </th>
           </tr>
         </thead>
         <tbody>
           {sampleRows.map((num, index) => (
             <tr key={num} className={index % 2 === 0 ? 'bg-white' : 'bg-gray-50'}>
-              <td className="border border-gray-300 px-2 py-1.5 text-black text-center">{num}</td>
-              <td className="border border-gray-300 px-2 py-1.5 text-black">Company {num}</td>
-              <td className="border border-gray-300 px-2 py-1.5 text-black">XX</td>
-              <td className="border border-gray-300 px-2 py-1.5 text-black">XX</td>
-              <td className="border border-gray-300 px-2 py-1.5 text-black">XX</td>
-              <td className="border border-gray-300 px-2 py-1.5 text-black">XX</td>
-              <td className="border border-gray-300 px-2 py-1.5 text-black">XX</td>
-              <td className="border border-gray-300 px-2 py-1.5 text-black">XX</td>
-              <td className="border border-gray-300 px-2 py-1.5 text-black">XX</td>
-              <td className="border border-gray-300 px-2 py-1.5 text-black">XX</td>
-              <td className="border border-gray-300 px-2 py-1.5 text-black">XX</td>
-              <td className="border border-gray-300 px-2 py-1.5 text-black">XX</td>
-              <td className="border border-gray-300 px-2 py-1.5 text-black">XX</td>
-              <td className="border border-gray-300 px-2 py-1.5 text-black">XX</td>
-              <td className="border border-gray-300 px-2 py-1.5 text-black">XX</td>
-              <td className="border border-gray-300 px-2 py-1.5 text-black">XX</td>
-              <td className="border border-gray-300 px-2 py-1.5 text-black">XX</td>
-              <td className="border border-gray-300 px-2 py-1.5 text-black">XX</td>
-              <td className="border border-gray-300 px-2 py-1.5 text-black">XX</td>
-              <td className="border border-gray-300 px-2 py-1.5 text-black">XX</td>
+              <td className="border border-gray-300 px-2 py-2 text-black text-center">Customer {num}</td>
+              <td className="border border-gray-300 px-2 py-2 text-black text-center">xx</td>
+              <td className="border border-gray-300 px-2 py-2 text-black text-center">xx</td>
+              <td className="border border-gray-300 px-2 py-2 text-black text-center">xx</td>
+              <td className="border border-gray-300 px-2 py-2 text-black text-center">xx</td>
+              <td className="border border-gray-300 px-2 py-2 text-black text-center">xx</td>
+              <td className="border border-gray-300 px-2 py-2 text-black text-center">xx</td>
+              <td className="border border-gray-300 px-2 py-2 text-black text-center">xx</td>
+              {/* Separator gap before Decision-Maker */}
+              <td className="border border-gray-300 px-2 py-2 text-black text-center">xx</td>
+              <td className="border border-gray-300 px-2 py-2 text-black text-center">xx</td>
+              <td className="border border-gray-300 px-2 py-2 text-black text-center">xx</td>
+              <td className="border border-gray-300 px-2 py-2 text-black text-center">xx</td>
+              <td className="border border-gray-300 px-2 py-2 text-black text-center">xx</td>
             </tr>
           ))}
         </tbody>
@@ -180,20 +125,479 @@ export default function CustomerIntelligenceDatabase() {
     </div>
   )
 
+  // ─── Proposition 2 Table (Proposition 1 + Automation Fit & Warehouse Profile) ───
+  const renderProposition2Table = () => (
+    <div className="overflow-x-auto">
+      <table className="w-full border-collapse text-[11px]" style={{ minWidth: '2800px' }}>
+        <thead>
+          {/* Top-level group headers */}
+          <tr>
+            <th
+              colSpan={8}
+              className="border border-gray-400 px-2 py-3 text-center font-bold text-black"
+              style={{ backgroundColor: '#FDDCB5' }}
+            >
+              Company &amp; Facility Identification
+            </th>
+            <th
+              colSpan={5}
+              className="border border-gray-400 px-2 py-3 text-center font-bold text-black"
+              style={{ backgroundColor: '#B8D4E8' }}
+            >
+              Decision-Maker Contact Details
+            </th>
+            <th
+              colSpan={7}
+              className="border border-gray-400 px-2 py-3 text-center font-bold text-black"
+              style={{ backgroundColor: '#A8DCD1' }}
+            >
+              Automation Fit &amp; Warehouse Profile
+            </th>
+          </tr>
+          {/* Second-level sub-group headers */}
+          <tr>
+            <th
+              colSpan={4}
+              className="border border-gray-400 px-2 py-2 text-center font-semibold text-black"
+              style={{ backgroundColor: '#FDE9D0' }}
+            >
+              Corporate Details
+            </th>
+            <th
+              colSpan={4}
+              className="border border-gray-400 px-2 py-2 text-center font-semibold text-black"
+              style={{ backgroundColor: '#FDE9D0' }}
+            >
+              Facility-Level Details
+            </th>
+            <th
+              colSpan={5}
+              className="border border-gray-400 px-2 py-2 text-center font-semibold text-black"
+              style={{ backgroundColor: '#D0E4F0' }}
+            >
+              &nbsp;
+            </th>
+            <th
+              colSpan={4}
+              className="border border-gray-400 px-2 py-2 text-center font-semibold text-black"
+              style={{ backgroundColor: '#C2E8E0' }}
+            >
+              Warehouse Profile Indicators
+            </th>
+            <th
+              colSpan={3}
+              className="border border-gray-400 px-2 py-2 text-center font-semibold text-black"
+              style={{ backgroundColor: '#C2E8E0' }}
+            >
+              Automation Opportunity Mapping (Product Alignment)
+            </th>
+          </tr>
+          {/* Column headers */}
+          <tr>
+            {/* Corporate Details */}
+            <th className="border border-gray-400 px-2 py-2 text-center font-bold text-black whitespace-normal" style={{ backgroundColor: '#FFF3E0', minWidth: '120px' }}>
+              Company Name<br />(Parent Company)
+            </th>
+            <th className="border border-gray-400 px-2 py-2 text-center font-bold text-black whitespace-normal" style={{ backgroundColor: '#FFF3E0', minWidth: '90px' }}>
+              Year of<br />Establishment
+            </th>
+            <th className="border border-gray-400 px-2 py-2 text-center font-bold text-black whitespace-normal" style={{ backgroundColor: '#FFF3E0', minWidth: '100px' }}>
+              Headquarters
+            </th>
+            <th className="border border-gray-400 px-2 py-2 text-center font-bold text-black whitespace-normal" style={{ backgroundColor: '#FFF3E0', minWidth: '120px' }}>
+              Ownership Type<br />(Private / Public /<br />PE-backed /<br />Subsidiary)
+            </th>
+            {/* Facility-Level Details */}
+            <th className="border border-gray-400 px-2 py-2 text-center font-bold text-black whitespace-normal" style={{ backgroundColor: '#FFF3E0', minWidth: '100px' }}>
+              Facility<br />Location<br />(City, State)
+            </th>
+            <th className="border border-gray-400 px-2 py-2 text-center font-bold text-black whitespace-normal" style={{ backgroundColor: '#FFF3E0', minWidth: '100px' }}>
+              No. of U.S.<br />Cold Storage<br />Sites
+            </th>
+            <th className="border border-gray-400 px-2 py-2 text-center font-bold text-black whitespace-normal" style={{ backgroundColor: '#FFF3E0', minWidth: '120px' }}>
+              Facility Type<br />(3PL / Food DC /<br />Frozen / Pharma /<br />Grocery)
+            </th>
+            <th className="border border-gray-400 px-2 py-2 text-center font-bold text-black whitespace-normal" style={{ backgroundColor: '#FFF3E0', minWidth: '140px' }}>
+              Temperature<br />Type<br />(Refrigerated<br />(0–10°C), Freezer<br />(-18°C and below)<br />Multi-<br />temperature)
+            </th>
+            {/* Decision-Maker Contact Details */}
+            <th className="border border-gray-400 px-2 py-2 text-center font-bold text-black whitespace-normal" style={{ backgroundColor: '#D0E4F0', minWidth: '100px' }}>
+              Name
+            </th>
+            <th className="border border-gray-400 px-2 py-2 text-center font-bold text-black whitespace-normal" style={{ backgroundColor: '#D0E4F0', minWidth: '100px' }}>
+              Designation
+            </th>
+            <th className="border border-gray-400 px-2 py-2 text-center font-bold text-black whitespace-normal" style={{ backgroundColor: '#D0E4F0', minWidth: '100px' }}>
+              Email
+            </th>
+            <th className="border border-gray-400 px-2 py-2 text-center font-bold text-black whitespace-normal" style={{ backgroundColor: '#D0E4F0', minWidth: '100px' }}>
+              Phone /<br />Mobile
+            </th>
+            <th className="border border-gray-400 px-2 py-2 text-center font-bold text-black whitespace-normal" style={{ backgroundColor: '#D0E4F0', minWidth: '100px' }}>
+              LinkedIn<br />Address
+            </th>
+            {/* Warehouse Profile Indicators */}
+            <th className="border border-gray-400 px-2 py-2 text-center font-bold text-black whitespace-normal" style={{ backgroundColor: '#D4F0EA', minWidth: '120px' }}>
+              Estimated<br />Facility Size<br />(Sq. Ft. Range)
+            </th>
+            <th className="border border-gray-400 px-2 py-2 text-center font-bold text-black whitespace-normal" style={{ backgroundColor: '#D4F0EA', minWidth: '130px' }}>
+              High-Bay / Vertical<br />Storage Potential<br />(Yes/No/Moderate)
+            </th>
+            <th className="border border-gray-400 px-2 py-2 text-center font-bold text-black whitespace-normal" style={{ backgroundColor: '#D4F0EA', minWidth: '130px' }}>
+              Throughput Intensity<br />Indicator (Low /<br />Medium / High)
+            </th>
+            <th className="border border-gray-400 px-2 py-2 text-center font-bold text-black whitespace-normal" style={{ backgroundColor: '#D4F0EA', minWidth: '130px' }}>
+              SKU Complexity<br />(High SKU / Fast-<br />moving / Bulk Pallet)
+            </th>
+            {/* Automation Opportunity Mapping */}
+            <th className="border border-gray-400 px-2 py-2 text-center font-bold text-black whitespace-normal" style={{ backgroundColor: '#D4F0EA', minWidth: '150px' }}>
+              Automation<br />Alignment (AS/RS<br />Potential, Pallet<br />Shuttle Suitability,<br />Conveyor System<br />Relevance)
+            </th>
+            <th className="border border-gray-400 px-2 py-2 text-center font-bold text-black whitespace-normal" style={{ backgroundColor: '#D4F0EA', minWidth: '120px' }}>
+              Retrofit vs New Build<br />Probability
+            </th>
+            <th className="border border-gray-400 px-2 py-2 text-center font-bold text-black whitespace-normal" style={{ backgroundColor: '#D4F0EA', minWidth: '150px' }}>
+              Pain Point<br />Indicators<br />(Labor Pressure,<br />Space Constraint,<br />Energy Sensitivity,<br />Throughput<br />Bottleneck)
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {sampleRows.map((num, index) => (
+            <tr key={num} className={index % 2 === 0 ? 'bg-white' : 'bg-gray-50'}>
+              {/* Company & Facility Identification (8 cols) */}
+              <td className="border border-gray-300 px-2 py-2 text-black text-center">Customer {num}</td>
+              <td className="border border-gray-300 px-2 py-2 text-black text-center">xx</td>
+              <td className="border border-gray-300 px-2 py-2 text-black text-center">xx</td>
+              <td className="border border-gray-300 px-2 py-2 text-black text-center">xx</td>
+              <td className="border border-gray-300 px-2 py-2 text-black text-center">xx</td>
+              <td className="border border-gray-300 px-2 py-2 text-black text-center">xx</td>
+              <td className="border border-gray-300 px-2 py-2 text-black text-center">xx</td>
+              <td className="border border-gray-300 px-2 py-2 text-black text-center">xx</td>
+              {/* Decision-Maker Contact Details (5 cols) */}
+              <td className="border border-gray-300 px-2 py-2 text-black text-center">xx</td>
+              <td className="border border-gray-300 px-2 py-2 text-black text-center">xx</td>
+              <td className="border border-gray-300 px-2 py-2 text-black text-center">xx</td>
+              <td className="border border-gray-300 px-2 py-2 text-black text-center">xx</td>
+              <td className="border border-gray-300 px-2 py-2 text-black text-center">xx</td>
+              {/* Automation Fit & Warehouse Profile (7 cols) */}
+              <td className="border border-gray-300 px-2 py-2 text-black text-center">xx</td>
+              <td className="border border-gray-300 px-2 py-2 text-black text-center">xx</td>
+              <td className="border border-gray-300 px-2 py-2 text-black text-center">xx</td>
+              <td className="border border-gray-300 px-2 py-2 text-black text-center">xx</td>
+              <td className="border border-gray-300 px-2 py-2 text-black text-center">xx</td>
+              <td className="border border-gray-300 px-2 py-2 text-black text-center">xx</td>
+              <td className="border border-gray-300 px-2 py-2 text-black text-center">xx</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )
+
+  // ─── Proposition 3 Table (Proposition 2 + Buying & Procurement + Expansion & Demand + Strategic Scoring) ───
+  const renderProposition3Table = () => (
+    <div className="overflow-x-auto">
+      <table className="w-full border-collapse text-[11px]" style={{ minWidth: '5200px' }}>
+        <thead>
+          {/* Top-level group headers */}
+          <tr>
+            <th
+              colSpan={8}
+              className="border border-gray-400 px-2 py-3 text-center font-bold text-black"
+              style={{ backgroundColor: '#FDDCB5' }}
+            >
+              Company &amp; Facility Identification
+            </th>
+            <th
+              colSpan={5}
+              className="border border-gray-400 px-2 py-3 text-center font-bold text-black"
+              style={{ backgroundColor: '#B8D4E8' }}
+            >
+              Decision-Maker Contact Details
+            </th>
+            <th
+              colSpan={7}
+              className="border border-gray-400 px-2 py-3 text-center font-bold text-black"
+              style={{ backgroundColor: '#A8DCD1' }}
+            >
+              Automation Fit &amp; Warehouse Profile
+            </th>
+            <th
+              colSpan={4}
+              className="border border-gray-400 px-2 py-3 text-center font-bold text-black"
+              style={{ backgroundColor: '#C5B3D9' }}
+            >
+              Buying &amp; Procurement Insights
+            </th>
+            <th
+              colSpan={4}
+              className="border border-gray-400 px-2 py-3 text-center font-bold text-black"
+              style={{ backgroundColor: '#B8A9D4' }}
+            >
+              Expansion &amp; Demand Signals (Sales Trigger Section)
+            </th>
+            <th
+              colSpan={4}
+              className="border border-gray-400 px-2 py-3 text-center font-bold text-black"
+              style={{ backgroundColor: '#B0D9CE' }}
+            >
+              Strategic Scoring &amp; Prioritization (Value Add Section)
+            </th>
+          </tr>
+          {/* Second-level sub-group headers */}
+          <tr>
+            {/* Company & Facility */}
+            <th
+              colSpan={4}
+              className="border border-gray-400 px-2 py-2 text-center font-semibold text-black"
+              style={{ backgroundColor: '#FDE9D0' }}
+            >
+              Corporate Details
+            </th>
+            <th
+              colSpan={4}
+              className="border border-gray-400 px-2 py-2 text-center font-semibold text-black"
+              style={{ backgroundColor: '#FDE9D0' }}
+            >
+              Facility-Level Details
+            </th>
+            {/* Decision-Maker */}
+            <th
+              colSpan={5}
+              className="border border-gray-400 px-2 py-2 text-center font-semibold text-black"
+              style={{ backgroundColor: '#D0E4F0' }}
+            >
+              &nbsp;
+            </th>
+            {/* Automation Fit */}
+            <th
+              colSpan={4}
+              className="border border-gray-400 px-2 py-2 text-center font-semibold text-black"
+              style={{ backgroundColor: '#C2E8E0' }}
+            >
+              Warehouse Profile Indicators
+            </th>
+            <th
+              colSpan={3}
+              className="border border-gray-400 px-2 py-2 text-center font-semibold text-black"
+              style={{ backgroundColor: '#C2E8E0' }}
+            >
+              Automation Opportunity Mapping (Product Alignment)
+            </th>
+            {/* Buying & Procurement - no sub-group */}
+            <th
+              colSpan={4}
+              className="border border-gray-400 px-2 py-2 text-center font-semibold text-black"
+              style={{ backgroundColor: '#D5C8E6' }}
+            >
+              &nbsp;
+            </th>
+            {/* Expansion & Demand Signals - no sub-group */}
+            <th
+              colSpan={4}
+              className="border border-gray-400 px-2 py-2 text-center font-semibold text-black"
+              style={{ backgroundColor: '#C8BBDB' }}
+            >
+              &nbsp;
+            </th>
+            {/* Strategic Scoring - no sub-group */}
+            <th
+              colSpan={4}
+              className="border border-gray-400 px-2 py-2 text-center font-semibold text-black"
+              style={{ backgroundColor: '#C2E4D9' }}
+            >
+              &nbsp;
+            </th>
+          </tr>
+          {/* Column headers */}
+          <tr>
+            {/* Corporate Details */}
+            <th className="border border-gray-400 px-2 py-2 text-center font-bold text-black whitespace-normal" style={{ backgroundColor: '#FFF3E0', minWidth: '120px' }}>
+              Company Name<br />(Parent Company)
+            </th>
+            <th className="border border-gray-400 px-2 py-2 text-center font-bold text-black whitespace-normal" style={{ backgroundColor: '#FFF3E0', minWidth: '90px' }}>
+              Year of<br />Establishment
+            </th>
+            <th className="border border-gray-400 px-2 py-2 text-center font-bold text-black whitespace-normal" style={{ backgroundColor: '#FFF3E0', minWidth: '100px' }}>
+              Headquarters
+            </th>
+            <th className="border border-gray-400 px-2 py-2 text-center font-bold text-black whitespace-normal" style={{ backgroundColor: '#FFF3E0', minWidth: '120px' }}>
+              Ownership Type<br />(Private / Public /<br />PE-backed /<br />Subsidiary)
+            </th>
+            {/* Facility-Level Details */}
+            <th className="border border-gray-400 px-2 py-2 text-center font-bold text-black whitespace-normal" style={{ backgroundColor: '#FFF3E0', minWidth: '100px' }}>
+              Facility<br />Location<br />(City, State)
+            </th>
+            <th className="border border-gray-400 px-2 py-2 text-center font-bold text-black whitespace-normal" style={{ backgroundColor: '#FFF3E0', minWidth: '100px' }}>
+              No. of U.S.<br />Cold Storage<br />Sites
+            </th>
+            <th className="border border-gray-400 px-2 py-2 text-center font-bold text-black whitespace-normal" style={{ backgroundColor: '#FFF3E0', minWidth: '120px' }}>
+              Facility Type<br />(3PL / Food DC /<br />Frozen / Pharma /<br />Grocery)
+            </th>
+            <th className="border border-gray-400 px-2 py-2 text-center font-bold text-black whitespace-normal" style={{ backgroundColor: '#FFF3E0', minWidth: '140px' }}>
+              Temperature<br />Type<br />(Refrigerated<br />(0–10°C), Freezer<br />(-18°C and below)<br />Multi-<br />temperature)
+            </th>
+            {/* Decision-Maker Contact Details */}
+            <th className="border border-gray-400 px-2 py-2 text-center font-bold text-black whitespace-normal" style={{ backgroundColor: '#D0E4F0', minWidth: '100px' }}>
+              Name
+            </th>
+            <th className="border border-gray-400 px-2 py-2 text-center font-bold text-black whitespace-normal" style={{ backgroundColor: '#D0E4F0', minWidth: '100px' }}>
+              Designation
+            </th>
+            <th className="border border-gray-400 px-2 py-2 text-center font-bold text-black whitespace-normal" style={{ backgroundColor: '#D0E4F0', minWidth: '100px' }}>
+              Email
+            </th>
+            <th className="border border-gray-400 px-2 py-2 text-center font-bold text-black whitespace-normal" style={{ backgroundColor: '#D0E4F0', minWidth: '100px' }}>
+              Phone /<br />Mobile
+            </th>
+            <th className="border border-gray-400 px-2 py-2 text-center font-bold text-black whitespace-normal" style={{ backgroundColor: '#D0E4F0', minWidth: '100px' }}>
+              LinkedIn<br />Address
+            </th>
+            {/* Warehouse Profile Indicators */}
+            <th className="border border-gray-400 px-2 py-2 text-center font-bold text-black whitespace-normal" style={{ backgroundColor: '#D4F0EA', minWidth: '120px' }}>
+              Estimated<br />Facility Size<br />(Sq. Ft. Range)
+            </th>
+            <th className="border border-gray-400 px-2 py-2 text-center font-bold text-black whitespace-normal" style={{ backgroundColor: '#D4F0EA', minWidth: '130px' }}>
+              High-Bay / Vertical<br />Storage Potential<br />(Yes/No/Moderate)
+            </th>
+            <th className="border border-gray-400 px-2 py-2 text-center font-bold text-black whitespace-normal" style={{ backgroundColor: '#D4F0EA', minWidth: '130px' }}>
+              Throughput Intensity<br />Indicator (Low /<br />Medium / High)
+            </th>
+            <th className="border border-gray-400 px-2 py-2 text-center font-bold text-black whitespace-normal" style={{ backgroundColor: '#D4F0EA', minWidth: '130px' }}>
+              SKU Complexity<br />(High SKU / Fast-<br />moving / Bulk Pallet)
+            </th>
+            {/* Automation Opportunity Mapping */}
+            <th className="border border-gray-400 px-2 py-2 text-center font-bold text-black whitespace-normal" style={{ backgroundColor: '#D4F0EA', minWidth: '150px' }}>
+              Automation<br />Alignment (AS/RS<br />Potential, Pallet<br />Shuttle Suitability,<br />Conveyor System<br />Relevance)
+            </th>
+            <th className="border border-gray-400 px-2 py-2 text-center font-bold text-black whitespace-normal" style={{ backgroundColor: '#D4F0EA', minWidth: '120px' }}>
+              Retrofit vs New Build<br />Probability
+            </th>
+            <th className="border border-gray-400 px-2 py-2 text-center font-bold text-black whitespace-normal" style={{ backgroundColor: '#D4F0EA', minWidth: '150px' }}>
+              Pain Point<br />Indicators<br />(Labor Pressure,<br />Space Constraint,<br />Energy Sensitivity,<br />Throughput<br />Bottleneck)
+            </th>
+            {/* Buying & Procurement Insights */}
+            <th className="border border-gray-400 px-2 py-2 text-center font-bold text-black whitespace-normal" style={{ backgroundColor: '#E0D4EE', minWidth: '130px' }}>
+              Typical Buying<br />Model:<br />(Direct OEM,<br />System Integrator<br />Led,<br />Consultant/EPC<br />Influenced)
+            </th>
+            <th className="border border-gray-400 px-2 py-2 text-center font-bold text-black whitespace-normal" style={{ backgroundColor: '#E0D4EE', minWidth: '130px' }}>
+              Estimated Capex<br />Readiness<br />Indicator (Low /<br />Medium / High)
+            </th>
+            <th className="border border-gray-400 px-2 py-2 text-center font-bold text-black whitespace-normal" style={{ backgroundColor: '#E0D4EE', minWidth: '130px' }}>
+              Technology<br />Adoption Profile<br />(Conservative /<br />Progressive / Early<br />Adopter)
+            </th>
+            <th className="border border-gray-400 px-2 py-2 text-center font-bold text-black whitespace-normal" style={{ backgroundColor: '#E0D4EE', minWidth: '130px' }}>
+              Service<br />Sensitivity<br />(High –<br />mission-<br />critical freezer<br />ops)
+            </th>
+            {/* Expansion & Demand Signals */}
+            <th className="border border-gray-400 px-2 py-2 text-center font-bold text-black whitespace-normal" style={{ backgroundColor: '#D5C8E6', minWidth: '130px' }}>
+              Recent Facility<br />Expansion<br />Announcements
+            </th>
+            <th className="border border-gray-400 px-2 py-2 text-center font-bold text-black whitespace-normal" style={{ backgroundColor: '#D5C8E6', minWidth: '130px' }}>
+              New Warehouse<br />Construction<br />Signals
+            </th>
+            <th className="border border-gray-400 px-2 py-2 text-center font-bold text-black whitespace-normal" style={{ backgroundColor: '#D5C8E6', minWidth: '130px' }}>
+              Cold Storage<br />Capacity Additions
+            </th>
+            <th className="border border-gray-400 px-2 py-2 text-center font-bold text-black whitespace-normal" style={{ backgroundColor: '#D5C8E6', minWidth: '130px' }}>
+              Entry into New<br />Geographies
+            </th>
+            {/* Strategic Scoring & Prioritization */}
+            <th className="border border-gray-400 px-2 py-2 text-center font-bold text-black whitespace-normal" style={{ backgroundColor: '#C2E4D9', minWidth: '110px' }}>
+              Automation<br />Opportunity Score<br />(1–5)
+            </th>
+            <th className="border border-gray-400 px-2 py-2 text-center font-bold text-black whitespace-normal" style={{ backgroundColor: '#C2E4D9', minWidth: '140px' }}>
+              Territory Fit (Inside<br />Raymond West<br />Service Area /<br />Adjacent / Outside)
+            </th>
+            <th className="border border-gray-400 px-2 py-2 text-center font-bold text-black whitespace-normal" style={{ backgroundColor: '#C2E4D9', minWidth: '130px' }}>
+              Conversion<br />Likelihood (12–24<br />Month Outlook)
+            </th>
+            <th className="border border-gray-400 px-2 py-2 text-center font-bold text-black whitespace-normal" style={{ backgroundColor: '#C2E4D9', minWidth: '160px' }}>
+              Recommended<br />Outreach Angle:<br />(ROI on space<br />optimization, Labor<br />replacement,<br />Energy efficiency,<br />Throughput<br />acceleration,<br />Freezer-rated<br />reliability, etc.)
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {sampleRows.map((num, index) => (
+            <tr key={num} className={index % 2 === 0 ? 'bg-white' : 'bg-gray-50'}>
+              {/* Company & Facility Identification (8 cols) */}
+              <td className="border border-gray-300 px-2 py-2 text-black text-center">Customer {num}</td>
+              <td className="border border-gray-300 px-2 py-2 text-black text-center">xx</td>
+              <td className="border border-gray-300 px-2 py-2 text-black text-center">xx</td>
+              <td className="border border-gray-300 px-2 py-2 text-black text-center">xx</td>
+              <td className="border border-gray-300 px-2 py-2 text-black text-center">xx</td>
+              <td className="border border-gray-300 px-2 py-2 text-black text-center">xx</td>
+              <td className="border border-gray-300 px-2 py-2 text-black text-center">xx</td>
+              <td className="border border-gray-300 px-2 py-2 text-black text-center">xx</td>
+              {/* Decision-Maker Contact Details (5 cols) */}
+              <td className="border border-gray-300 px-2 py-2 text-black text-center">xx</td>
+              <td className="border border-gray-300 px-2 py-2 text-black text-center">xx</td>
+              <td className="border border-gray-300 px-2 py-2 text-black text-center">xx</td>
+              <td className="border border-gray-300 px-2 py-2 text-black text-center">xx</td>
+              <td className="border border-gray-300 px-2 py-2 text-black text-center">xx</td>
+              {/* Automation Fit & Warehouse Profile (7 cols) */}
+              <td className="border border-gray-300 px-2 py-2 text-black text-center">xx</td>
+              <td className="border border-gray-300 px-2 py-2 text-black text-center">xx</td>
+              <td className="border border-gray-300 px-2 py-2 text-black text-center">xx</td>
+              <td className="border border-gray-300 px-2 py-2 text-black text-center">xx</td>
+              <td className="border border-gray-300 px-2 py-2 text-black text-center">xx</td>
+              <td className="border border-gray-300 px-2 py-2 text-black text-center">xx</td>
+              <td className="border border-gray-300 px-2 py-2 text-black text-center">xx</td>
+              {/* Buying & Procurement Insights (4 cols) */}
+              <td className="border border-gray-300 px-2 py-2 text-black text-center">xx</td>
+              <td className="border border-gray-300 px-2 py-2 text-black text-center">xx</td>
+              <td className="border border-gray-300 px-2 py-2 text-black text-center">xx</td>
+              <td className="border border-gray-300 px-2 py-2 text-black text-center">xx</td>
+              {/* Expansion & Demand Signals (4 cols) */}
+              <td className="border border-gray-300 px-2 py-2 text-black text-center">xx</td>
+              <td className="border border-gray-300 px-2 py-2 text-black text-center">xx</td>
+              <td className="border border-gray-300 px-2 py-2 text-black text-center">xx</td>
+              <td className="border border-gray-300 px-2 py-2 text-black text-center">xx</td>
+              {/* Strategic Scoring & Prioritization (4 cols) */}
+              <td className="border border-gray-300 px-2 py-2 text-black text-center">xx</td>
+              <td className="border border-gray-300 px-2 py-2 text-black text-center">xx</td>
+              <td className="border border-gray-300 px-2 py-2 text-black text-center">xx</td>
+              <td className="border border-gray-300 px-2 py-2 text-black text-center">xx</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )
+
+  const tabs: { id: PropositionTab; label: string }[] = [
+    { id: 1, label: 'Proposition 1' },
+    { id: 2, label: 'Proposition 2' },
+    { id: 3, label: 'Proposition 3' },
+  ]
+
   return (
     <div className="w-full">
       <h2 className="text-xl font-bold text-black mb-6">Customer Intelligence Database</h2>
 
-      {REGIONS.map((region, index) => (
-        <RegionSection
-          key={region}
-          title={`${region} Herbal Extract Market – Customer Intelligence`}
-          isOpen={openRegion === index}
-          onToggle={() => toggleRegion(index)}
-        >
-          {renderRegionTable()}
-        </RegionSection>
-      ))}
+      {/* Proposition Tab Navigation */}
+      <div className="flex border-b border-gray-300 mb-6">
+        {tabs.map((tab) => (
+          <button
+            key={tab.id}
+            onClick={() => setActiveTab(tab.id)}
+            className={`px-6 py-3 text-sm font-semibold border-b-2 transition-colors duration-200 ${
+              activeTab === tab.id
+                ? 'border-blue-600 text-blue-600 bg-blue-50'
+                : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
+            }`}
+          >
+            {tab.label}
+          </button>
+        ))}
+      </div>
+
+      {/* Render Active Proposition Table */}
+      <div className="bg-white rounded-lg border border-gray-200 p-4">
+        {activeTab === 1 && renderProposition1Table()}
+        {activeTab === 2 && renderProposition2Table()}
+        {activeTab === 3 && renderProposition3Table()}
+      </div>
     </div>
   )
 }

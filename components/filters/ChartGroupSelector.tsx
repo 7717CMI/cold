@@ -22,7 +22,7 @@ export function ChartGroupSelector() {
 
       <div className="mt-2 pt-2 border-t border-gray-100">
         <p className="text-[10px] text-black leading-tight">
-          Customer database with proposition tables
+          Customer database with Proposition 1, 2 &amp; 3 tables
         </p>
       </div>
     </div>
